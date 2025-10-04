@@ -1,0 +1,21 @@
+Select * from property;
+-- Exercise 1: Task 1  property_id,owner_id from property table are uniquely identifies each property;
+Select property_id,owner_id from property;   
+-- Task 2 owner_id column is a primary key of table owner but it is the foreign key in property table.Thus,it refers the owner table by connecting property table; 
+-- Exercise 2: Task 1;
+ show databases;
+ -- Task 2;
+use accommodation;
+ -- Task 3;
+  select property_name,location,price_per_night from property;
+  -- Exercise 3: Task 1;
+  select property_name,price_per_night from property where location='Goa' and price_per_night<300;
+  -- Exercise 4; 
+  select property_id,property_name,substr(property_name,1,5) as short_code from property ;
+select p.property_id,substr(p.property_name,1,5) as short_code from property p ;
+   -- Exercise 5; 
+select property_name,created_at,created_at>=curdate() as properties_added_today from property;
+select property_name,created_at from property where date(created_at)=current_date;
+    -- Exercise 6;
+select property_name,price_per_night,created_at from property where property_type='Villa'and price_per_night>2000 and month(created_at)=curdate();
+ 
